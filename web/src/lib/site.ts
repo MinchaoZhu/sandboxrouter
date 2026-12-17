@@ -14,7 +14,7 @@ export interface SiteProvider {
   /** Set when you can't just sign up: "waitlist" (invite or beta only) or "closed" (no new accounts). */
   access: null | { status: "waitlist" | "closed"; note: string; checked: string };
   /** "active-cpu": CPU billed only while busy, so the listed price is the most an hour costs. */
-  billing: "allocated" | "active-cpu";
+  billing: "allocated" | "active-cpu" | "active-cpu-memory";
   /** The monthly plan needed before the API creates sandboxes; null when a free tier or pay-as-you-go works. */
   plan: null | { usdMonth: number; credited: boolean; unclear?: boolean; note: string; checked: string };
   planLabel: string;

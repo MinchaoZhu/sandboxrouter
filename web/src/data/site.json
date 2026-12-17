@@ -118,7 +118,7 @@
     "bestSingle": null
   },
   "version": "0.21.1",
-  "generatedAt": "2026-12-06T20:37:13.349Z",
+  "generatedAt": "2026-12-17T22:59:25.673Z",
   "shapes": [
     "1x2",
     "2x4",
@@ -2361,14 +2361,15 @@
       "pricing": {
         "vcpuHour": 0.070956,
         "reservesCpu": true,
-        "cpuFloor": 0.125,
+        "minVcpu": 0.25,
+        "minMemoryMiB": 128,
         "gbHour": 0.024012,
-        "note": "sandbox rates, per second ($0.00003942 per physical core = 2 vCPUs); GPUs extra; region pinning x1.15-1.75; Starter includes $30/mo credit",
+        "note": "CPU and memory are metered separately at the higher of request and use. Minimum 0.125 physical core and 128 MiB. List estimates reserve the displayed size. GPUs and regional surcharges excluded.",
         "source": "https://modal.com/pricing",
-        "checked": "2026-11-17"
+        "checked": "2026-12-17"
       },
       "access": null,
-      "billing": "allocated",
+      "billing": "active-cpu-memory",
       "plan": null,
       "noBenchmarks": null,
       "planLabel": "none",
