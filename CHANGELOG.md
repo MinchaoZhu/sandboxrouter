@@ -7,6 +7,18 @@ All notable changes. Versions follow [semver](https://semver.org/); while the ve
 ### Changed
 - **Run Cloud: live output and `linger`.** An `exec` with `onStdout` or `onStderr` now streams over Run Cloud's `/exec/stream` WebSocket, so output arrives while the command runs (first output after about 0.6 s on a real account, where it used to come at the end). Where the runtime's WebSocket cannot send the key (Node 20) or the stream is refused before the command starts, it uses the buffered `/exec` as before; an `exec` with no callback still does. `sbx.linger(seconds)` is now `enforcedBy: "provider"` on Run Cloud: the adapter's `endAfter` sets a new lifetime through `POST /timeout`, and the sandbox was destroyed about 65 s after a 60 s linger.
 
+## 0.22.0 (2026-12-21)
+
+### Added
+- **Promigence.** A new provider, `promigence`, through its `@promigence/sdk` (an optional package; it asks for Node 22 or later). Key: `PROMIGENCE_API_KEY`. `image: { promigence }` takes a snapshot id, an alias or a template name; without one the sandbox starts from `promigence/base` at 2 vCPU / 4 GiB. Pause, port URLs, background commands, the terminal, private preview links and `linger` work. It passed the real-account check (14 of 14 steps) on 2026-12-21. Two things differ from E2B-style providers: a port's URL is minted on request and open to anyone holding it, and create-time `env` is kept by the SDK object, so a sandbox reached again with `router.get(id)` does not have it.
+
+### Changed
+- **Modal is priced as it bills: CPU and memory separately, each at the higher of what was requested and what was used.** Its billing rule is now `"active-cpu-memory"`, and its reservation has absolute minimums (0.25 vCPU, 128 MiB) whatever size is asked for, replacing the old `cpuFloor`. Estimates and task costs for Modal change accordingly. Checked against Modal's pricing on 2026-12-17.
+
+### Benchmarks
+- **The market price of CPU compute.** The Providers page shows each provider's effective price per vCPU-hour, worked out from the benchmark reports, next to cloud baselines and as a 7-day rolling series. The code for it is in `src/price-index.ts` and is not part of the package's public exports.
+- **Promigence, measured on 2026-12-21** from one laptop in Europe: start time, the short, long, Python, download, repo and agent jobs, and bursts of 10 and 20 sandboxes at once (20 is the limit of the account used).
+
 ## 0.21.1 (2026-12-05)
 
 ### Added
